@@ -1,6 +1,6 @@
 AzureActivity
 | where TimeGenerated > ago(7d)
-| where OperationNameValue contains "roleAssignments"
+| where OperationNameValue contains "role"
 | project
     TimeGenerated,
     OperationNameValue,
