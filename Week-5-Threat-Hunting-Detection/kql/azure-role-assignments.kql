@@ -1,19 +1,5 @@
 AzureActivity
 | where TimeGenerated > ago(7d)
-| where OperationNameValue =~
-    "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE"
-| project
-    TimeGenerated,
-    Caller,
-    CallerIpAddress,
-    ActivityStatusValue,
-    ResourceGroup,
-    ResourceId,
-    CorrelationId
-| order by TimeGenerated desc
-
-AzureActivity
-| where TimeGenerated > ago(7d)
 | where OperationNameValue contains "roleAssignments"
 | project
     TimeGenerated,
