@@ -1,0 +1,23 @@
+Syslog
+| where TimeGenerated > ago(24h)
+| where ProcessName == "sudo"
+    or SyslogMessage contains "COMMAND="
+| project
+    TimeGenerated,
+    Computer,
+    Facility,
+    SeverityLevel,
+    ProcessName,
+    SyslogMessage
+| order by TimeGenerated desc
+
+Syslog
+| where TimeGenerated > ago(24h)
+| where SyslogMessage contains "COMMAND="
+| extend Command=extract(@"COMMAND=(.*)$", 1, SyslogMessage)
+| summarize
+    Executions=count(),
+    FirstSeen=min(TimeGenerated),
+    LastSeen=max(TimeGenerated)
+    by Computer, Command
+| order by Executions desc
