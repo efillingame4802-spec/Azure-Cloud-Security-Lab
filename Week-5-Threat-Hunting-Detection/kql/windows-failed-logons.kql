@@ -1,0 +1,23 @@
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where EventID == '4625'
+| summarize 
+FailedAttempts = count(),
+FirstAttempt = min(TimeGenerated),
+LastAttempt = max(TimeGenerated)
+by Computer, Account, IpAddress, LogonType
+| sort by FailedAttempts desc 
+
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where EventID == 4625
+| project
+    TimeGenerated,
+    Computer,
+    Account,
+    IpAddress,
+    LogonType,
+    FailureReason,
+    SubStatus,
+    Activity
+| order by TimeGenerated desc
